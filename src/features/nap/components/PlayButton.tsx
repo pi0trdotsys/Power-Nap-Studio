@@ -17,7 +17,11 @@ export function PlayButton({ phase, onStart, onPause }: PlayButtonProps) {
       aria-label={playing ? "Wstrzymaj drzemkę" : "Zacznij drzemkę"}
       className="flex size-20 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-play transition-transform duration-300 hover:scale-105 active:scale-95 focus-visible:ring-4 focus-visible:ring-ring/40 focus-visible:outline-none"
     >
-      {playing ? <Pause className="size-8 fill-current" /> : <Play className="ml-1 size-8 fill-current" />}
+      {playing ? (
+        <Pause className="size-8 fill-current" />
+      ) : (
+        <Play className="ml-1 size-8 fill-current" />
+      )}
     </button>
   );
 }

@@ -22,7 +22,14 @@ interface SoundSheetProps {
 }
 
 /** Wysuwany od dołu panel wyboru dźwięku i głośności. Pełne krycie, bez rozmycia. */
-export function SoundSheet({ open, onClose, value, onChange, volume, onVolumeChange }: SoundSheetProps) {
+export function SoundSheet({
+  open,
+  onClose,
+  value,
+  onChange,
+  volume,
+  onVolumeChange,
+}: SoundSheetProps) {
   return (
     <>
       <div
@@ -45,7 +52,12 @@ export function SoundSheet({ open, onClose, value, onChange, volume, onVolumeCha
         <div className="mx-auto mb-5 h-1 w-10 rounded-full bg-border" />
         <header className="mb-6 flex items-center justify-between">
           <h2 className="font-display text-2xl">Dźwięk</h2>
-          <button type="button" onClick={onClose} aria-label="Zamknij" className="rounded-full p-2 text-muted-foreground hover:text-foreground">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Zamknij"
+            className="rounded-full p-2 text-muted-foreground hover:text-foreground"
+          >
             <X className="size-5" />
           </button>
         </header>
@@ -69,7 +81,12 @@ export function SoundSheet({ open, onClose, value, onChange, volume, onVolumeCha
                 <Icon className="size-6" strokeWidth={1.5} />
                 <span>
                   <span className="block text-sm font-semibold">{s.label}</span>
-                  <span className={cn("block text-xs", active ? "text-primary-foreground/75" : "text-muted-foreground")}>
+                  <span
+                    className={cn(
+                      "block text-xs",
+                      active ? "text-primary-foreground/75" : "text-muted-foreground",
+                    )}
+                  >
                     {s.hint}
                   </span>
                 </span>

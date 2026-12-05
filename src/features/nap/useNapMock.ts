@@ -13,7 +13,8 @@ export function useNapMock(initialPhase: NapPhase = "idle"): NapController {
   const [volume, setVolume] = useState(0.6);
 
   // TODO(codex): realne odliczanie. Tu statyczna wartość dla wyglądu.
-  const remainingSec = phase === "idle" ? minutes * 60 : phase === "waking" ? 0 : minutes * 60 - 263;
+  const remainingSec =
+    phase === "idle" ? minutes * 60 : phase === "waking" ? 0 : minutes * 60 - 263;
 
   return {
     phase,

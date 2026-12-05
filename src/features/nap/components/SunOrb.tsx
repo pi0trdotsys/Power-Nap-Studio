@@ -47,8 +47,15 @@ export function SunOrb({ phase, progress = 0 }: SunOrbProps) {
         className="relative flex size-full items-center justify-center transition-transform duration-1000"
         style={{ transform: `translateY(${sink}px)` }}
       >
-        <div className={cn("absolute inset-6 rounded-full bg-sun/10", !still && "animate-breathe-slow")} />
-        <div className={cn("absolute inset-12 rounded-full bg-sun/15", !still && "animate-breathe")} />
+        <div
+          className={cn(
+            "absolute inset-6 rounded-full bg-sun/10",
+            !still && "animate-breathe-slow",
+          )}
+        />
+        <div
+          className={cn("absolute inset-12 rounded-full bg-sun/15", !still && "animate-breathe")}
+        />
         <div
           className={cn(
             "relative size-32 rounded-full sun-core transition-opacity duration-1000 sm:size-36",

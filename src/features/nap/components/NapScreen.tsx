@@ -39,7 +39,9 @@ export function NapScreen({ nap }: NapScreenProps) {
         <span className="w-9" />
         <div className="text-center">
           <h1 className="font-display text-2xl tracking-wide">Drzemka</h1>
-          <p className="mt-1 text-[11px] tracking-[0.3em] text-muted-foreground uppercase">odpocznij krótko</p>
+          <p className="mt-1 text-[11px] tracking-[0.3em] text-muted-foreground uppercase">
+            odpocznij krótko
+          </p>
         </div>
         <Moon className="size-6 text-foreground/80" strokeWidth={1.5} aria-hidden />
       </header>

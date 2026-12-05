@@ -14,9 +14,15 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Drzemka · łagodne dźwięki do power nap" },
-      { name: "description", content: "Prosta aplikacja z kojącymi dźwiękami, która pomaga zasnąć na krótką drzemkę." },
+      {
+        name: "description",
+        content: "Prosta aplikacja z kojącymi dźwiękami, która pomaga zasnąć na krótką drzemkę.",
+      },
       { property: "og:title", content: "Drzemka · łagodne dźwięki do power nap" },
-      { property: "og:description", content: "Kojące dźwięki i spokojny minutnik do krótkiej drzemki." },
+      {
+        property: "og:description",
+        content: "Kojące dźwięki i spokojny minutnik do krótkiej drzemki.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

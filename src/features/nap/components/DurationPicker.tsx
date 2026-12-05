@@ -30,18 +30,27 @@ export function DurationPicker({ value, onChange, disabled }: DurationPickerProp
                 <span
                   className={cn(
                     "rounded-full transition-all duration-300",
-                    active ? "size-4 bg-primary shadow-play" : "size-2.5 bg-muted-foreground/50 group-hover:bg-foreground/70",
+                    active
+                      ? "size-4 bg-primary shadow-play"
+                      : "size-2.5 bg-muted-foreground/50 group-hover:bg-foreground/70",
                   )}
                 />
               </span>
-              <span className={cn("text-sm tabular-nums", active ? "text-foreground" : "text-muted-foreground")}>
+              <span
+                className={cn(
+                  "text-sm tabular-nums",
+                  active ? "text-foreground" : "text-muted-foreground",
+                )}
+              >
                 {m}
               </span>
             </button>
           );
         })}
       </div>
-      <p className="mt-4 text-center text-xs tracking-[0.2em] text-muted-foreground uppercase">minut</p>
+      <p className="mt-4 text-center text-xs tracking-[0.2em] text-muted-foreground uppercase">
+        minut
+      </p>
     </div>
   );
 }
