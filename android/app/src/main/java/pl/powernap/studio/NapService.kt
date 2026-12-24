@@ -8,6 +8,7 @@ import android.media.session.MediaSession
 import android.media.session.PlaybackState
 import android.os.*
 import androidx.core.app.NotificationManagerCompat
+import pl.powernap.studio.update.AppUpdater
 
 class NapService : Service() {
     companion object { var alive = false; private set }
@@ -66,6 +67,8 @@ class NapService : Service() {
         }
         handler.removeCallbacks(ticker)
         if (store.session.phase != Phase.IDLE) handler.post(ticker)
+        // The background check runs in this process too, also when the screen of the app is closed.
+        AppUpdater.setBusy(store.session.phase != Phase.IDLE)
         return START_NOT_STICKY
     }
     private fun restore() {
@@ -170,6 +173,7 @@ class NapService : Service() {
         handler.removeCallbacks(ticker)
         Alarms.cancel(this)
         store.session = Session()
+        AppUpdater.setBusy(false)
         store.mutedUntil = maxOf(store.mutedUntil,System.currentTimeMillis()+3600000)
         releaseAudio()
         stopForeground(STOP_FOREGROUND_REMOVE)
