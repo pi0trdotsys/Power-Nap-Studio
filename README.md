@@ -33,6 +33,7 @@ Actual app on a Pixel 6 Android 15 emulator, captured by UI tests (English versi
 - Ambient fade-in, scene crossfades and reduced background volume before waking.
 - **Gentle** chime or **Heavy sleeper** mode with strong repeating tones and vibration. Independent wake-up volume and a five-second preview.
 - Explicit dismissal, a ten-minute alarm limit and one two-minute snooze. Opening the notification does not dismiss the alarm.
+- A phone call or another player only mutes the soundscape. The alarm stays set and rings even during a call.
 - Native background audio, precise alarm scheduling and notification controls.
 - Opt-in scrolling reminders for selected apps: 10/20/30 active-minute thresholds, hourly cooldown, deferral and optional 22:00–08:00 quiet hours.
 - Complete Polish and English interface, sound descriptions, disclosures and notifications. System language or manual selection.

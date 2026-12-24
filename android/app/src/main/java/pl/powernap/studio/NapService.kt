@@ -13,7 +13,7 @@ class NapService : Service() {
     companion object { var alive = false; private set }
     private lateinit var store: Store
     private val handler = Handler(Looper.getMainLooper())
-    private val audio = AudioEngine()
+    internal val audio = AudioEngine()
     private lateinit var manager: AudioManager
     private lateinit var media: MediaSession
     private var focus: AudioFocusRequest? = null
@@ -125,27 +125,31 @@ class NapService : Service() {
         beginAudio(false)
         updateNotification()
     }
+    /**
+     * Audio focus only decides how loud the nap is. Losing it (a call, another player) mutes the nap,
+     * getting it back restores the sound; the session and its alarm stay as they were.
+     * The wake-up ignores focus and rings even when the system refuses it, for example during a call.
+     */
     private fun beginAudio(alarm: Boolean) {
-        generation++
+        val ticket=++generation
         releaseAudio()
         // Start foreground first (onStartCommand) before requesting audio focus.
         focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
             .setAudioAttributes(AudioAttributes.Builder().setUsage(if(alarm) AudioAttributes.USAGE_ALARM else AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+            .setAcceptsDelayedFocusGain(true)
             .setOnAudioFocusChangeListener { change ->
-                if(change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
-                    if(store.session.phase==Phase.NAPPING) pauseNap() else { focusGain=0f; audio.volume = 0f; vibrator.cancel() }
-                } else if(change == AudioManager.AUDIOFOCUS_GAIN) {
-                    focusGain=1f
-                } else if(change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) focusGain=.2f
+                if(alarm || ticket!=generation) return@setOnAudioFocusChangeListener
+                when(change) {
+                    AudioManager.AUDIOFOCUS_GAIN -> focusGain=1f
+                    AudioManager.AUDIOFOCUS_LOSS, AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> { focusGain=0f; audio.volume=0f }
+                    AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> focusGain=.2f
+                }
             }.build()
-        if(manager.requestAudioFocus(focus!!) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) {
-            store.prefs.edit().putInt("error",R.string.audio_error).apply(); finish(); return
-        }
+        val granted = manager.requestAudioFocus(focus!!) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+        focusGain=if(alarm || granted) 1f else 0f
         lock = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,"drzemka:audio").apply { acquire(45*60*1000L) }
         audio.scene = store.scene
-        audio.volume = if(alarm) store.alarmVolume else store.volume
-        focusGain=1f
-        val ticket=generation
+        audio.volume = if(alarm) store.alarmVolume else store.volume*focusGain
         audio.start(alarm,store.heavy) { handler.post { if(ticket==generation) {store.prefs.edit().putInt("error",R.string.audio_error).apply(); finish()} } }
     }
     private fun releaseAudio() {

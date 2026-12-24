@@ -18,6 +18,7 @@ android {
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true; buildConfig = true }
     bundle { language { enableSplit = false } }
+    testOptions { unitTests { isIncludeAndroidResources = true } }
 }
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2025.05.01"))
@@ -29,6 +30,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.0")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation(platform("androidx.compose:compose-bom:2025.05.01"))
