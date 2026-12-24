@@ -14,6 +14,9 @@ The app shows the same descriptions before and after an update.
 - "What's new" appears once after an update. The full history stays in Settings.
 - The app now has internet access, used only to check GitHub for a new version and download it. Sounds, settings and activity still stay on the phone.
 
+### Look
+- An animated splash screen: the sun rises over the horizon, with the NullPointer Studio logo below (Android 12 and newer). The studio's mark is also at the end of Settings.
+
 ## 0.1 (2026-11-09)
 
 First pre-release.
