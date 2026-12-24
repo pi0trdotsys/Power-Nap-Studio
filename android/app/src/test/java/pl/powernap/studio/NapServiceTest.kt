@@ -41,6 +41,12 @@ class NapServiceTest {
         audioManager.lastAudioFocusRequest.listener.onAudioFocusChange(change)
         pass(Duration.ofSeconds(1))
     }
+    /** Does what AlarmReceiver does. The app reads the real clock, so the end of the nap moves instead of the time. */
+    private fun timeUp() {
+        store.session = store.session.copy(end=System.currentTimeMillis())
+        send("WAKE")
+        pass(Duration.ofSeconds(1))
+    }
     private fun startNap(): Long {
         send("START")
         pass(Duration.ofSeconds(1))
@@ -64,21 +70,21 @@ class NapServiceTest {
         startNap()
         focus(AudioManager.AUDIOFOCUS_LOSS)
         assertNotNull(alarm)
-        pass(Duration.ofMinutes(store.minutes.toLong()))
+        timeUp()
         assertEquals(Phase.WAKING,store.session.phase)
         assertEquals(store.alarmVolume,service.get().audio.volume)
     }
     @Test fun alarmRingsWhenFocusIsRefused() {
         startNap()
         audioManager.setNextFocusRequestResponse(AudioManager.AUDIOFOCUS_REQUEST_FAILED)
-        pass(Duration.ofMinutes(store.minutes.toLong()))
+        timeUp()
         assertEquals(Phase.WAKING,store.session.phase)
         assertEquals(store.alarmVolume,service.get().audio.volume)
         assertTrue(shadowOf(context.getSystemService(Vibrator::class.java)).isVibrating)
     }
     @Test fun nothingSilencesARingingAlarm() {
         startNap()
-        pass(Duration.ofMinutes(store.minutes.toLong()))
+        timeUp()
         listOf(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT,AudioManager.AUDIOFOCUS_LOSS).forEach {
             focus(it)
             assertEquals(Phase.WAKING,store.session.phase)
@@ -89,11 +95,11 @@ class NapServiceTest {
     @Test fun snoozeDuringACallStillWakes() {
         startNap()
         audioManager.setNextFocusRequestResponse(AudioManager.AUDIOFOCUS_REQUEST_FAILED)
-        pass(Duration.ofMinutes(store.minutes.toLong()))
+        timeUp()
         send("SNOOZE")
         assertEquals(Phase.NAPPING,store.session.phase)
         assertEquals(store.session.end,alarm)
-        pass(Duration.ofMinutes(2))
+        timeUp()
         assertEquals(Phase.WAKING,store.session.phase)
     }
     @Test fun manualPauseStillCancelsTheAlarmUntilResumed() {
