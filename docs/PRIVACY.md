@@ -2,7 +2,9 @@
 
 ## Polski
 
-Drzemka działa lokalnie na Androidzie. Nie wymaga konta, nie zawiera reklam ani analityki i nie deklaruje uprawnienia do internetu.
+Drzemka działa lokalnie na Androidzie. Nie wymaga konta, nie zawiera reklam ani analityki.
+
+Z internetem łączy się tylko w sprawie aktualizacji: po otwarciu, najwyżej co 6 godzin, pobiera z GitHuba publiczną listę wydań tego repozytorium, a na Twoje polecenie także plik nowej wersji. Nie wysyła przy tym konta, identyfikatorów ani danych z aplikacji. Jak przy każdym połączeniu, GitHub widzi adres IP telefonu.
 
 W pamięci aplikacji zapisuje wybrany język, ustawienia drzemki i alarmu, listę zaznaczonych aplikacji, ustawienia propozycji przerwy oraz bieżący stan sesji. Okno aktywnych minut przewijania pozostaje w pamięci procesu; nie powstaje historia odwiedzanych treści. Czas odroczenia propozycji jest zapisany, aby przetrwał ponowne uruchomienie aplikacji.
 
@@ -16,7 +18,9 @@ Ten dokument opisuje implementację w repozytorium. Przed dystrybucją w sklepie
 
 ## English
 
-Drzemka runs locally on Android. It requires no account, includes no advertising or analytics, and declares no internet permission.
+Drzemka runs locally on Android. It requires no account and includes no advertising or analytics.
+
+It goes online only for updates: when opened, at most every 6 hours, it reads the public list of this repository's releases from GitHub and, when you ask for it, downloads the new version. It sends no account, identifiers or data from the app. As with any connection, GitHub sees the phone's IP address.
 
 The app stores language, nap and alarm preferences, selected app identifiers, break reminder settings and the current session state. The active-scroll-minute window stays in process memory; it does not create a browsing-content history. Reminder cooldown timestamps are persisted so they survive restarts.
 

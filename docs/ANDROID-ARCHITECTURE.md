@@ -27,7 +27,7 @@ The native app lives in `android/`. The existing React/TanStack app remains a de
 
 Compose renders the interface; `NapController` owns UI actions; `Store` persists local settings and session state. `NapService` owns foreground audio playback, audio focus, the media session and the CPU wake lock. `AlarmManager.setAlarmClock` schedules the wake-up independently of UI ticks. The receiver validates the session token before starting the alarm. Pausing or stopping cancels the alarm. Losing audio focus (a call, another player) only mutes the soundscape, which returns with focus; the wake-up does not depend on focus and rings even when the system refuses it. Rebooting interrupts the session; the next app launch reports this instead of restarting audio automatically.
 
-All twelve soundscapes are original procedural synthesis, generated as streaming 22.05 kHz PCM. They are not field recordings. No internet permission, account, analytics SDK or third-party audio files are included.
+All twelve soundscapes are original procedural synthesis, generated as streaming 22.05 kHz PCM. They are not field recordings. No account, analytics SDK or third-party audio files are included. The internet permission serves only `update/`: it reads this repository's releases, downloads an APK, verifies its size, SHA-256, package, version and signature, and hands it to Android's installer. Nothing is offered or installed while a session is active.
 
 Heavy sleeper mode uses repeating dual tones, a two-second rise and vibration. Gentle mode uses a ten-second chime rise. Alarms stop on explicit dismissal or after ten minutes. The preview lasts five seconds. One two-minute snooze is allowed. The app does not override Android alarm volume or Do Not Disturb.
 

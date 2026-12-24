@@ -37,7 +37,8 @@ Rzeczywista aplikacja na emulatorze Pixel 6 z Androidem 15, uchwycona podczas te
 - Natywne audio w tle, dokładny alarm i sterowanie z powiadomienia.
 - Opcjonalne sugestie odpoczynku po 10/20/30 aktywnych minutach przewijania w wybranych aplikacjach. Godzinny limit, odroczenie i opcjonalne godziny ciszy 22:00–08:00.
 - Pełne PL/EN: interfejs, opisy dźwięków, zgody, komunikaty i powiadomienia. Język systemowy lub wybór ręczny.
-- Lokalny zapis ustawień. Bez konta, reklam, analityki i uprawnienia do internetu.
+- Aktualizacje w aplikacji: wypisuje wszystkie zmiany od zainstalowanej wersji, potem pobiera nową, sprawdza ją i instaluje. Nigdy nie przerywa drzemki. Wszystkie zmiany są w [`CHANGELOG.md`](CHANGELOG.md).
+- Lokalny zapis ustawień. Bez konta, reklam i analityki. Dostęp do internetu służy tylko do aktualizacji z wydań tego repozytorium.
 
 ## Stos technologiczny
 

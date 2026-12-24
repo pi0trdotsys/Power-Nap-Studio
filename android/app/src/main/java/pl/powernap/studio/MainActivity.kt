@@ -44,6 +44,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
+import pl.powernap.studio.update.AppUpdater
+import pl.powernap.studio.update.UpdateCard
+import pl.powernap.studio.update.UpdateHost
+import pl.powernap.studio.update.UpdateTexts
 import java.text.DateFormat
 import java.util.Date
 import java.util.Locale
@@ -63,6 +67,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle=SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),navigationBarStyle=SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         controller=NapController(this)
+        AppUpdater.start(application)
         controller.store.reconcileBoot()
         Notices.channels(this)
         if(controller.store.session.phase!=Phase.IDLE && !NapService.alive) controller.command("RESTORE")
@@ -83,6 +88,9 @@ class MainActivity : ComponentActivity() {
     var tab by remember { mutableIntStateOf(0) }
     val homeRequest by controller.homeRequest.collectAsStateWithLifecycle()
     LaunchedEffect(homeRequest) {tab=0}
+    val updateTexts=remember { UpdateTexts(activity.resources.configuration.locales[0].language=="pl") }
+    // An update restarts the app, so nothing is offered or installed until the nap and its alarm are over.
+    LaunchedEffect(state.session.phase) { AppUpdater.setBusy(state.session.phase!=Phase.IDLE) }
     Scaffold(containerColor=Navy,bottomBar={
         NavigationBar(containerColor=Navy,tonalElevation=0.dp) {
             listOf(R.string.home to Icons.Outlined.NightsStay,R.string.sounds to Icons.Outlined.GraphicEq,R.string.settings to Icons.Outlined.Tune).forEachIndexed { i,(label,icon) ->
@@ -94,10 +102,11 @@ class MainActivity : ComponentActivity() {
             when(tab) {
                 0 -> Home(state,controller) {tab=1}
                 1 -> Sounds(state,controller)
-                else -> Preferences(state,controller,activity)
+                else -> Preferences(state,controller,activity,updateTexts)
             }
         }
     }
+    UpdateHost(updateTexts)
 }
 
 @Composable private fun Home(s: ViewState, c: NapController, sounds: ()->Unit) {
@@ -190,7 +199,7 @@ fun sceneIcon(scene: Scene): ImageVector = when(scene) {
         Column(Modifier.padding(20.dp)) { Text(title,fontSize=19.sp,fontFamily=FontFamily.Serif,modifier=Modifier.padding(bottom=12.dp)); content() }
     }
 }
-@Composable private fun Preferences(s: ViewState,c: NapController,activity: MainActivity) {
+@Composable private fun Preferences(s: ViewState,c: NapController,activity: MainActivity,updateTexts: UpdateTexts) {
     var consent by remember { mutableStateOf(false) }
     var apps by remember { mutableStateOf(false) }
     var cleared by remember { mutableStateOf(false) }
@@ -229,6 +238,7 @@ fun sceneIcon(scene: Scene): ImageVector = when(scene) {
             Text(stringResource(if(s.exact) R.string.exact_on else R.string.exact_off),color=Muted,fontSize=12.sp)
             if(!s.exact) TextButton(onClick={activity.alarmSettings()}) {Text(stringResource(R.string.grant_alarm))}
         }
+        Surface(color=Card,shape=RoundedCornerShape(24.dp),modifier=Modifier.fillMaxWidth().padding(bottom=16.dp)) { UpdateCard(Modifier.padding(20.dp),updateTexts) }
         Panel(stringResource(R.string.privacy)) { Text(stringResource(R.string.privacy_body),color=Muted,fontSize=12.sp) }
     }
     if(consent) AlertDialog(onDismissRequest={consent=false},title={Text(stringResource(R.string.disclosure_title))},text={Text(stringResource(R.string.disclosure),modifier=Modifier.verticalScroll(rememberScrollState()))},confirmButton={TextButton(onClick={c.observe(true); consent=false; activity.accessSettings()}) {Text(stringResource(R.string.agree))}},dismissButton={TextButton(onClick={consent=false}) {Text(stringResource(R.string.cancel))}})
