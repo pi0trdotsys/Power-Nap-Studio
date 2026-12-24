@@ -64,6 +64,7 @@ class MainActivity : ComponentActivity() {
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { controller.refresh() }
     override fun attachBaseContext(newBase: Context) { super.attachBaseContext(localized(newBase)) }
     override fun onCreate(savedInstanceState: Bundle?) {
+        showAppSplash()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle=SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),navigationBarStyle=SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         controller=NapController(this)
@@ -240,6 +241,7 @@ fun sceneIcon(scene: Scene): ImageVector = when(scene) {
         }
         Surface(color=Card,shape=RoundedCornerShape(24.dp),modifier=Modifier.fillMaxWidth().padding(bottom=16.dp)) { UpdateCard(Modifier.padding(20.dp),updateTexts) }
         Panel(stringResource(R.string.privacy)) { Text(stringResource(R.string.privacy_body),color=Muted,fontSize=12.sp) }
+        StudioBadge(color=Muted)
     }
     if(consent) AlertDialog(onDismissRequest={consent=false},title={Text(stringResource(R.string.disclosure_title))},text={Text(stringResource(R.string.disclosure),modifier=Modifier.verticalScroll(rememberScrollState()))},confirmButton={TextButton(onClick={c.observe(true); consent=false; activity.accessSettings()}) {Text(stringResource(R.string.agree))}},dismissButton={TextButton(onClick={consent=false}) {Text(stringResource(R.string.cancel))}})
     if(apps) {
