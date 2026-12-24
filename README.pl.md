@@ -33,6 +33,7 @@ Rzeczywista aplikacja na emulatorze Pixel 6 z Androidem 15, uchwycona podczas te
 - Łagodne narastanie tła, płynna zmiana sceny i wyciszenie przed pobudką.
 - Profile **Łagodny** i **Dla śpiochów**: mocny powtarzany alarm z wibracją, osobna głośność pobudki i test trwający 5 sekund.
 - Alarm do potwierdzenia lub przez maksymalnie 10 minut. Jedna dodatkowa drzemka na 2 minuty. Otwarcie powiadomienia nie zatrzymuje alarmu.
+- Połączenie albo inny odtwarzacz tylko wycisza dźwięk tła. Budzik zostaje ustawiony i dzwoni także w trakcie rozmowy.
 - Natywne audio w tle, dokładny alarm i sterowanie z powiadomienia.
 - Opcjonalne sugestie odpoczynku po 10/20/30 aktywnych minutach przewijania w wybranych aplikacjach. Godzinny limit, odroczenie i opcjonalne godziny ciszy 22:00–08:00.
 - Pełne PL/EN: interfejs, opisy dźwięków, zgody, komunikaty i powiadomienia. Język systemowy lub wybór ręczny.
