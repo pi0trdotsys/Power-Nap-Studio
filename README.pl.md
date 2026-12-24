@@ -57,7 +57,7 @@ Cała aplikacja jest po polsku i po angielsku.
 
 ### Aktualizacja
 
-Aplikacja szuka nowej wersji po otwarciu, najwyżej co 6 godzin, ale w trakcie drzemki nie proponuje ani nie zaczyna aktualizacji. Przed aktualizacją wypisuje wszystkie zmiany od Twojej wersji, także z pominiętych wydań. Potem pobiera plik APK, sprawdza jego sumę SHA-256, nazwę pakietu, wersję i podpis i oddaje go Androidowi. Za pierwszym razem Android zapyta, czy Drzemka może instalować aplikacje. Ustawienia zostają, a po aktualizacji aplikacja raz pokazuje, co nowego.
+Aplikacja szuka nowej wersji po otwarciu, najwyżej co 6 godzin, ale w trakcie drzemki nie proponuje ani nie zaczyna aktualizacji. Raz na dobę sprawdza też w tle, także gdy nikt jej nie otwiera, i wysyła jedno powiadomienie na wersję: z listą zmian i przyciskiem **Zaktualizuj**. Powiadomienia wyłączysz przełącznikiem w sekcji **Aktualizacje**. Przed aktualizacją wypisuje wszystkie zmiany od Twojej wersji, także z pominiętych wydań. Potem pobiera plik APK, sprawdza jego sumę SHA-256, nazwę pakietu, wersję i podpis i oddaje go Androidowi. Za pierwszym razem Android zapyta, czy Drzemka może instalować aplikacje. Ustawienia zostają, a po aktualizacji aplikacja raz pokazuje, co nowego.
 
 Możesz też sprawdzić to samodzielnie w **Ustawienia → Aktualizacje**, gdzie zostaje historia zmian.
 

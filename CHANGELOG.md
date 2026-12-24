@@ -13,6 +13,7 @@ The app shows the same descriptions before and after an update.
 - Updates are downloaded, checked and installed without leaving the app, and never during a nap.
 - "What's new" appears once after an update. The full history stays in Settings.
 - The app now has internet access, used only to check GitHub for a new version and download it. Sounds, settings and activity still stay on the phone.
+- Once a day the app checks for a new version in the background and sends a notification with the changes and an "Update" button. The switch is in the "Updates" section.
 
 ### Look
 - An animated splash screen: the sun rises over the horizon, with the NullPointer Studio logo below (Android 12 and newer). The studio's mark is also at the end of Settings.
