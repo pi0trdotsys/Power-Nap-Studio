@@ -1,0 +1,23 @@
+# Changelog
+
+The app shows the same descriptions before and after an update.
+
+## 0.2.0
+
+### Alarm
+- A phone call or another player no longer cancels the alarm. The nap only goes quiet, and the sound comes back afterwards.
+- The wake-up rings and vibrates even during a call.
+
+### Updates
+- The app offers new versions by itself and lists every change since the one you have, including skipped versions.
+- Updates are downloaded, checked and installed without leaving the app, and never during a nap.
+- "What's new" appears once after an update. The full history stays in Settings.
+- The app now has internet access, used only to check GitHub for a new version and download it. Sounds, settings and activity still stay on the phone.
+
+## 0.1 (2026-11-09)
+
+First pre-release.
+
+- Notifications.
+- Break reminders against doomscrolling.
+- A set of relaxing sounds.

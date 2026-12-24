@@ -91,7 +91,7 @@
     <string name="exact_off">Zezwól na alarmy i przypomnienia przed rozpoczęciem drzemki.</string>
     <string name="grant_alarm">Zezwól na dokładne alarmy</string>
     <string name="privacy">Prywatność od początku</string>
-    <string name="privacy_body">Bez konta, reklam i dostępu do internetu. Dźwięki i ustawienia pozostają w urządzeniu. Wyłączenie propozycji zatrzymuje obserwację. Alarm gra maksymalnie 10 minut. Wymuszone zatrzymanie aplikacji lub wyłączenie telefonu uniemożliwia pobudkę.</string>
+    <string name="privacy_body">Bez konta i reklam. Aplikacja łączy się z internetem tylko po to, żeby sprawdzić na GitHubie nową wersję i ją pobrać. Nie wysyła przy tym nic o Tobie. Dźwięki i ustawienia pozostają w urządzeniu. Wyłączenie propozycji zatrzymuje obserwację. Alarm gra maksymalnie 10 minut. Wymuszone zatrzymanie aplikacji lub wyłączenie telefonu uniemożliwia pobudkę.</string>
     <string name="channel_session">Odtwarzanie drzemki</string>
     <string name="channel_alarm">Sterowanie pobudką</string>
     <string name="channel_reminder">Propozycje odpoczynku</string>

@@ -91,7 +91,7 @@
     <string name="exact_off">Allow alarms and reminders before starting a nap.</string>
     <string name="grant_alarm">Allow precise alarms</string>
     <string name="privacy">Private by design</string>
-    <string name="privacy_body">No account. No ads. No network permission. Sounds and settings stay on this device. Turning reminders off stops observation. Alarm audio can last up to 10 minutes; force-stopping the app or turning off your phone prevents the alarm.</string>
+    <string name="privacy_body">No account. No ads. The app goes online only to check GitHub for a new version and download it, and sends nothing about you. Sounds and settings stay on this device. Turning reminders off stops observation. Alarm audio can last up to 10 minutes; force-stopping the app or turning off your phone prevents the alarm.</string>
     <string name="channel_session">Nap playback</string>
     <string name="channel_alarm">Wake-up controls</string>
     <string name="channel_reminder">Break suggestions</string>

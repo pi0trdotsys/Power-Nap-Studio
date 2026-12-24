@@ -37,7 +37,8 @@ Actual app on a Pixel 6 Android 15 emulator, captured by UI tests (English versi
 - Native background audio, precise alarm scheduling and notification controls.
 - Opt-in scrolling reminders for selected apps: 10/20/30 active-minute thresholds, hourly cooldown, deferral and optional 22:00–08:00 quiet hours.
 - Complete Polish and English interface, sound descriptions, disclosures and notifications. System language or manual selection.
-- Local preferences. No account, ads, analytics or internet permission.
+- In-app updates: the app lists every change since the installed version, then downloads, verifies and installs the new one. It never interrupts a nap. All changes are in [`CHANGELOG.md`](CHANGELOG.md).
+- Local preferences. No account, ads or analytics. The internet permission is used only for updates from this repository's releases.
 
 ## Tech stack
 
