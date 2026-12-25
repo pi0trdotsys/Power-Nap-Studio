@@ -68,6 +68,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle=SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),navigationBarStyle=SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
         controller=NapController(this)
+        // A language picked in the app's own settings does not come from Android.
+        if(controller.store.language.isEmpty()) RestoredLanguage.correct(this)
         AppUpdater.start(application)
         controller.store.reconcileBoot()
         Notices.channels(this)

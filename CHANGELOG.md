@@ -18,6 +18,9 @@ The app shows the same descriptions before and after an update.
 ### Look
 - An animated splash screen: the sun rises over the horizon, with the NullPointer Studio logo below (Android 12 and newer). The studio's mark is also at the end of Settings.
 
+### Language
+- After you change the language in the phone's settings, the app opens in the new one even if Android closed it in the background earlier. Until now it came back in the previous one (Android 13 and newer).
+
 ## 0.1 (2026-11-09)
 
 First pre-release.
