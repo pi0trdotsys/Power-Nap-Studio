@@ -146,7 +146,7 @@ bash gradlew :app:testDebugUnitTest :app:lintDebug
 
 GitHub Actions does the same for every change in the app and keeps the debug APK with the run.
 
-To release a version, raise `versionName` and `versionCode` in `android/app/build.gradle.kts`, describe the changes in `CHANGELOG.md`, merge, and run the **Release** workflow in GitHub Actions.
+To release a version, raise `versionName` and `versionCode` in `android/app/build.gradle.kts`, describe the changes in `CHANGELOG.md` (in Polish, then in English under `### English`), merge, and run the **Release** workflow in GitHub Actions.
 
 The mockup came first and is not a part of the app. It needs [Bun](https://bun.sh) and opens at `http://localhost:8080`:
 

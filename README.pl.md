@@ -134,7 +134,7 @@ Pełny opis jest w [docs/PRIVACY.md](docs/PRIVACY.md).
 | [Architektura](docs/ANDROID-ARCHITECTURE.md) | jak zbudowana jest aplikacja na Androida i dlaczego |
 | [Raport z testów](docs/VERIFICATION.md) | co sprawdzono na emulatorze w wersji 0.1, czego nie i jak powtórzyć testy i zrzuty |
 | [Opis makiety](docs/CODEX.md), [pierwotny plan](docs/PLAN-ROZWOJU.md) | starsze dokumenty |
-| [`CHANGELOG.md`](CHANGELOG.md) | zmiany w każdej wersji, po angielsku; ten sam tekst aplikacja pokazuje przed aktualizacją i po niej |
+| [`CHANGELOG.md`](CHANGELOG.md) | zmiany w każdej wersji, nowe po polsku i po angielsku; ten sam tekst aplikacja pokazuje przed aktualizacją i po niej |
 
 Pierwsze polecenie sprawdza, czy oba języki mają te same teksty, a ostatnie uruchamia testy i Android Lint:
 
@@ -146,7 +146,7 @@ bash gradlew :app:testDebugUnitTest :app:lintDebug
 
 GitHub Actions robi to samo przy każdej zmianie w aplikacji i przechowuje przy przebiegu plik APK w wersji debug.
 
-Żeby wydać wersję, podnieś `versionName` i `versionCode` w `android/app/build.gradle.kts`, opisz zmiany w `CHANGELOG.md`, scal i uruchom workflow **Release** w GitHub Actions.
+Żeby wydać wersję, podnieś `versionName` i `versionCode` w `android/app/build.gradle.kts`, opisz zmiany w `CHANGELOG.md` (po polsku, a pod `### English` po angielsku), scal i uruchom workflow **Release** w GitHub Actions.
 
 Makieta powstała pierwsza i nie jest częścią aplikacji. Potrzebuje [Bun](https://bun.sh) i otwiera się pod adresem `http://localhost:8080`:
 
